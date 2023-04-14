@@ -9,6 +9,9 @@ There are numerous tools that can do this, but we have mainly used the following
 ## [Fastp](https://github.com/OpenGene/fastp)
 Fast and convienient tool that can identify and filter adapters automatically.
 
+### Example 1
+Filter and create reports in both .json and .html for the pair-end reads input.1.fastq.gz and input.2.fastq.gz.
+
 ```
 fastp --json output.json \ 
       --html output.html \
