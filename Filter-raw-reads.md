@@ -11,7 +11,7 @@ Fast and convienient tool that can identify and filter adapters automatically.
 
 ### On uppmax
 Available as a module.
-```
+```shell
 module load bioinfo-tools
 module load fastp
 ```
