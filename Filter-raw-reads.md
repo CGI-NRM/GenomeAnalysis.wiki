@@ -24,7 +24,15 @@ read1=$filename
 read2="${read1/1.fq.gz/2.fq.gz}"
 json="${read1/1.fq.gz/.json}"
 html="${read1/1.fq.gz/.html}"
-fastp -json $json -html $html --overrepresentation_analysis --length_required 50 --thread 10 --in1 $read1 --in2 $read2 --out1 FilteredData/$read1 --out2 FilteredData/$read2
+fastp --json $json \ 
+      --html $html \
+      --overrepresentation_analysis \
+      --length_required 50 \ 
+      --thread 10 \
+      --in1 $read1 \
+      --in2 $read2 \
+      --out1 FilteredData/$read1 \
+      --out2 FilteredData/$read2
 done
 ```
 
