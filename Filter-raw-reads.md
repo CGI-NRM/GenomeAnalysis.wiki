@@ -7,7 +7,7 @@ There are two main purposes of this step:
 There are numerous tools that can do this, but we have mainly used the following
 
 ## [Fastp](https://github.com/OpenGene/fastp)
-Fast and convienient tool that can identify and filter adapters automatically.
+Fast and convienient tool that can identify and filter adapters automatically. Will generate QC-reports both on original sequence data and the filtered data, but will just write to standard out unless output is specified.
 
 ### Example 1
 Filter and create reports in both .json and .html for the pair-end reads input.1.fastq.gz and input.2.fastq.gz.
@@ -24,13 +24,14 @@ fastp --json output.json \
       --out2 FilteredData/input.2.fastq.gz
 ```
 
-### On uppmax
+### Example 2 On uppmax
+
 Available as a module.
 ```shell
 module load bioinfo-tools
 module load fastp
 ```
-Will generate QC-reports both on original sequence data and the filtered data, but will just write to standard out unless output is specified. Example below i storing QC-reports both as .json and .html. The former is probably best to retain as this can be imported and used as input to multiQC.  
+Loop over all fastq files in a folder and generate filtered read and reports.
 
 ```
 for filename in *1.fq.gz
@@ -55,3 +56,4 @@ done
 To be done
 
 ## [Trimmomatic](http://www.usadellab.org/cms/?page=trimmomatic)
+To be done
