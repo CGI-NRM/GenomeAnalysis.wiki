@@ -7,7 +7,26 @@ There are two main purposes of this step:
 There are numerous tools that can do this, but we have mainly used the following
 
 ## [Fastp](https://github.com/OpenGene/fastp)
-Can be installed an an
+Fast and convienient tool that can identify and filter adapters automatically.
+
+### On uppmax
+Available as a module.
+```
+module load bioinfo-tools
+module load fastp
+```
+Will generate QC-reports both on original sequence data and the filtered data, but will just write to standard out unless output is specified. Example below i storing QC-reports both as .json and .html. The former is probably best to retain as this can be imported and used as input to multiQC.  
+
+```
+for filename in *1.fq.gz
+do 
+read1=$filename 
+read2="${read1/1.fq.gz/2.fq.gz}"
+json="${read1/1.fq.gz/.json}"
+html="${read1/1.fq.gz/.html}"
+fastp -json $json -html $html --overrepresentation_analysis --length_required 50 --thread 10 --in1 $read1 --in2 $read2 --out1 FilteredData/$read1 --out2 FilteredData/$read2
+done
+```
 
 - [Cutadapt](https://cutadapt.readthedocs.io/en/stable/index.html)
 - [Trimmomatic](http://www.usadellab.org/cms/?page=trimmomatic)
