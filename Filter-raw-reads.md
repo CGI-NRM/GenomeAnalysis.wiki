@@ -9,6 +9,18 @@ There are numerous tools that can do this, but we have mainly used the following
 ## [Fastp](https://github.com/OpenGene/fastp)
 Fast and convienient tool that can identify and filter adapters automatically.
 
+```
+fastp --json output.json \ 
+      --html output.html \
+      --overrepresentation_analysis \
+      --length_required 50 \ 
+      --thread 10 \
+      --in1 input.1.fastq.gz \
+      --in2 input.2.fastq.gz \
+      --out1 FilteredData/input.1.fastq.gz \
+      --out2 FilteredData/input.2.fastq.gz
+```
+
 ### On uppmax
 Available as a module.
 ```shell
@@ -36,5 +48,7 @@ fastp --json $json \
 done
 ```
 
-- [Cutadapt](https://cutadapt.readthedocs.io/en/stable/index.html)
-- [Trimmomatic](http://www.usadellab.org/cms/?page=trimmomatic)
+## [Cutadapt](https://cutadapt.readthedocs.io/en/stable/index.html)
+To be done
+
+## [Trimmomatic](http://www.usadellab.org/cms/?page=trimmomatic)
