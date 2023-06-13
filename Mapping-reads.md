@@ -18,6 +18,8 @@
 
 ## BWA2
 
+[Slurm example](https://github.com/CGI-NRM/GenomeAnalysis/blob/main/bwa_mem2_index.sh)
+
 ## Stampy
 
 # Summaries mapping results
